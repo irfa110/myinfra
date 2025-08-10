@@ -1,0 +1,20 @@
+minikube start --driver=docker
+
+
+kubectl delete deployment fastapi-app -n fastapi-namespace
+
+kubectl delete service fastapi-service -n fastapi-namespace
+
+kubectl apply -k k8s/overlays/dev ###### test 
+
+########################## Start ###################
+kubectl create namespace fastapi-app
+
+###################### stop ######################
+kubectl delete -k k8s/overlays/dev
+
+
+############################## argocd ##################### fro create argocd application
+kubectl apply -f k8s/argocd/app-dev.yaml
+kubectl get applications -n argocd
+

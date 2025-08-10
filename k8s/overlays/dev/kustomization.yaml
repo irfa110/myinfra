@@ -1,3 +1,4 @@
+# k8s/overlays/dev/kustomization.yaml
 namespace: fastapi-dev
 resources:
   - ../../base
