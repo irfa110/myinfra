@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fastapi-app
+  template:
+    metadata:
+      labels:
+        app: fastapi-app
+    spec:
+      containers:
+        - name: fastapi
+          image: irfanali110/fastapi-app:v3
+          ports:
+            - containerPort: 8005
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+      # restartPolicy: Always
+      # terminationGracePeriodSeconds: 30
+      # dnsPolicy: ClusterFirst
+      # securityContext:
+      #   runAsUser: 1000
+      #   runAsGroup: 3000
+      #   fsGroup: 2000
+      # serviceAccountName: fastapi-service-account
+      # nodeSelector:
+      #   kubernetes.io/os: linux
+      # tolerations:
+      #   - key: "node-role.kubernetes.io/control-plane"
+      #     operator: "Exists"
+      #   - key: "node-role.kubernetes.io/master"
+      #     operator: "Exists"
+      # affinity:
+      #   podAntiAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       - labelSelector:
+      #           matchExpressions:
+      #             - key: app
+      #               operator: In
+      #               values:
+      #                 - fastapi-app
+      #         topologyKey: "kubernetes.io/hostname"
+      # imagePullSecrets:
+      #   - name: regcred
+      # volumes:
+      #   - name: fastapi-config
+      #     configMap:
+      #       name: fastapi-config-map
+      #   - name: fastapi-secrets
+      #     secret:
+      #       secretName: fastapi-secret
+      # initContainers:
+      #   - name: init-fastapi
+      #     image: irfanali110/fastapi-init:v1
+      #     command: ["sh", "-c", "echo Initializing FastAPI..."]
+      #     resources:
+      #       requests:
+      #         cpu: "50m"
+      #         memory: "64Mi"
+      #     volumeMounts:
+      #       - name: fastapi-config
+      #         mountPath: /etc/fastapi/config
+      #       - name: fastapi-secrets
+      #         mountPath: /etc/fastapi/secrets
+      # volumeMounts:
+      #   - name: fastapi-config
+      #     mountPath: /etc/fastapi/config
+      #   - name: fastapi-secrets
+      #     mountPath: /etc/fastapi/secrets
+      # readinessProbe:
+      #   httpGet:
+      #     path: /health
+      #     port: 8005
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 10
